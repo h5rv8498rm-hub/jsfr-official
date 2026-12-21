@@ -1,4 +1,4 @@
-const WORKER_URL = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const WORKER_URL = "https://cloudflare.com/pdf.worker.min.js";
 if (window.pdfjsLib) {
   pdfjsLib.GlobalWorkerOptions.workerSrc = WORKER_URL;
 }
@@ -11,72 +11,72 @@ const rawVehicles = [
   "2021 Dallinger S1 | UBVE | 20",
   "2021 Endrratti 950F | UBVE | 31",
   "2017 Dayton Manta R | UBVE | 26",
-  "2017 Dayton Manta | UBVE | 23",
-  "2025 Italica Velocita | UBVE | 42",
   "2009 Italica Asturcon Leggrezza | UBVE | 44",
-  "2009 Italica Asturcon | UBVE | 40",
   "2009 Italica Vespertilio Corsa | UBVE | 45",
-  "2005 Italica Vespertilio | UBVE | 43",
   "2023 Spritzer GT9 ZA | UBVE | 59",
   "2023 Spritzer 900 Speed | UBVE | 58",
   "2021 Spritzer GT9 Reisewagen | UBVE | 62",
-  "2021 Spritzer GT9 | UBVE | 60",
   "2021 Spritzer 900 Cavalo | UBVE | 61",
   "1994 Spritzer Cavalo GTR Aero | UBVE | 63",
   "2025 Stratton Corsair SR6 Track Pack | UBVE | 78",
-  "2025 Stratton Corsair SR6 Blackstar | UBVE | 79",
   "2018 Stratton Stallion STX | UBVE | 71",
   "2018 York Y-70 | UBVE | 100",
+  "2024 Caldera Vallier-T Obsidian | UBVE | 11",
+  "2024 Bayerlein 630XL GTB | UBVE | 7",
+  "2024 York Allison-Magnus 420R | UBVE | 99",
+  "2025 Stratton Corsair Solare | UBVE | 65",
   "2026 Hessen R2 LWC | BVE | 33",
-  "2024 York Allison-Magnus 420R | BVE | 99",
+  "2025 Italica Velocita | BVE | 42",
+  "2009 Italica Asturcon | BVE | 40",
+  "2005 Italica Vespertilio | BVE | 43",
+  "2021 Spritzer GT9 | BVE | 60",
+  "2017 Dayton Manta | BVE | 23",
+  "2025 Stratton Corsair SR6 Blackstar | BVE | 79",
   "2018 Dayton Striker Widebody | BVE | 21",
   "2022 Dayton Contender RXT | BVE | 25",
   "2021 Dayton Contender Widebody | BVE | 28",
-  "2016 Dayton Striker | BVE | 29",
-  "2024 Caldera Vallier-T Obsidian | BVE | 11",
-  "2004 Caldera Vallier-T | BVE | 10",
   "2025 Hessen R2 | BVE | 34",
   "2020 Hessen R2 | BVE | 39",
   "2017 Hessen R2 | BVE | 32",
   "2019 Hessen G5 R | BVE | 37",
   "2017 Hessen R3 | BVE | 36",
-  "2010 Hessen R3 | BVE | 38",
-  "2024 Bayerlein 630XL GTB | BVE | 7",
   "2023 Bayerlein 630W GTB | BVE | 6",
   "2021 Bayerlein 630S GTB | BVE | 8",
   "2017 Daisen Oni | BVE | 15",
-  "2001 Daisen Oni | BVE | 16",
-  "2002 Daisen Serra | BVE | 18",
   "1997 Daisen 160JZ | BVE | 19",
-  "1998 Akimura Zeta MS | BVE | 3",
-  "2022 Italica Volpe | BVE | 41",
-  "1999 Kazuno Strata | BVE | 46",
-  "1995 Shinrai Veltor IV | BVE | 54",
-  "1994 Spritzer Cavalo GTR | BVE | 57",
-  "2025 Stratton Corsair SR6 | BVE | 80",
-  "2016 Stratton Stallion ST | BVE | 77",
-  "2011 Stratton Corsair Blackstar | BVE | 82",
   "2022 Terra Appalachian Outlaw | BVE | 92",
   "2010 Dayton Box Van | BVE | 24",
   "2016 Marina Goods Kart | BVE | 49",
-  "2025 Stratton Corsair Solare | BVE | 65",
-  "2025 Stratton Corsair | BVE | 73",
-  "2011 Stratton Corsair | BVE | 83",
-  "1969 Stratton Stallion | Unrestricted | 74",
-  "2020 Dayton Contender | Unrestricted | 30",
-  "2021 Carlton Regency Sport | Unrestricted | 12",
-  "2005 Daisen 300C | Unrestricted | 14",
+  "2022 Italica Volpe | Unrestricted | 41",
+  "1994 Spritzer Cavalo GTR | Unrestricted | 57",
+  "1992 Spritzer Cavalo | Unrestricted | 64",
+  "1999 Kazuno Strata | Unrestricted | 46",
+  "1998 Akimura Zeta MS | Unrestricted | 3",
+  "2002 Daisen Serra | Unrestricted | 18",
+  "2001 Daisen Oni | Unrestricted | 16",
   "1972 Daisen Araski Oni | Unrestricted | 17",
+  "2005 Daisen 300C | Unrestricted | 14",
+  "1995 Shinrai Veltor IV | Unrestricted | 54",
+  "2001 Shinrai Coupe | Unrestricted | 55",
+  "2019 Shinrai Calyx | Unrestricted | 53",
+  "2012 Shinrai Bruiser XT | Unrestricted | 56",
+  "2010 Hessen R3 | Unrestricted | 38",
+  "2004 Caldera Vallier-T | Unrestricted | 10",
+  "2021 Carlton Regency Sport | Unrestricted | 12",
+  "2016 Dayton Striker | Unrestricted | 29",
+  "2020 Dayton Contender | Unrestricted | 30",
+  "2025 Stratton Corsair SR6 | Unrestricted | 80",
+  "2025 Stratton Corsair | Unrestricted | 73",
+  "2016 Stratton Stallion ST | Unrestricted | 77",
+  "2011 Stratton Corsair Blackstar | Unrestricted | 82",
+  "2011 Stratton Corsair | Unrestricted | 83",
+  "1969 Stratton Stallion | Unrestricted | 74",
   "2023 Bayerlein 430W Classic | Unrestricted | 9",
   "1992 Bayerlein 250 | Unrestricted | 4",
   "1992 Bayerlein 150 | Unrestricted | 5",
   "2008 Masaki Hikari | Unrestricted | 50",
   "2023 Masaki Canuple | Unrestricted | 51",
   "2003 Masaki Momoka | Unrestricted | 52",
-  "2019 Shinrai Calyx | Unrestricted | 53",
-  "2001 Shinrai Coupe | Unrestricted | 55",
-  "2012 Shinrai Bruiser XT | Unrestricted | 56",
-  "1992 Spritzer Cavalo | Unrestricted | 64",
   "1999 Tatsuma Imperia Racetech | Unrestricted | 87",
   "2001 Tatsuma Aero ST | Unrestricted | 88",
   "1999 Tatsuma Aero Racetech | Unrestricted | 89",
@@ -101,7 +101,7 @@ const rawVehicles = [
   "2012 Dayton Passenger Van | Unrestricted | 22",
   "2012 Dayton Panel Van | Unrestricted | 27",
   "1993 Ton Monsoon | Unrestricted | 85",
-  "1992 Ton Whirlpool | Unrestricted | 86" 
+  "1992 Ton Whirlpool | Unrestricted | 86"
 ];
 
 const vehicles = rawVehicles.map(row => {
@@ -132,9 +132,7 @@ async function drawPage(pageNum, canvas, scale = 1.5, wrap = null) {
     canvas.height = viewport.height;
     await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
     if (wrap) wrap.classList.add("loaded");
-  } catch (e) {
-    console.error("Page render error:", e);
-  }
+  } catch (e) {}
 }
 
 const observer = new IntersectionObserver((entries) => {
@@ -207,7 +205,7 @@ if (window.pdfjsLib) {
   pdfjsLib.getDocument("cars.pdf").promise.then(doc => {
     pdfDoc = doc;
     document.querySelectorAll(".card-img-wrap").forEach(wrap => observer.observe(wrap));
-  }).catch(err => console.error("PDF load error:", err));
+  });
 }
 
 searchInput.addEventListener("input", render);

@@ -1,4 +1,4 @@
-const WORKER_URL = "https://cloudflare.com/pdf.worker.min.js";
+const WORKER_URL = "pdf.worker.min.js";
 if (window.pdfjsLib) {
   pdfjsLib.GlobalWorkerOptions.workerSrc = WORKER_URL;
 }

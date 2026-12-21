@@ -137,7 +137,7 @@ function render() {
       const label = v.status === "UBVE" ? "Ultra Banned Vehicle Exempt (UBVE)" : v.status === "BVE" ? "Banned Vehicle Exempt (BVE)" : "Unrestricted";
       const card = document.createElement("div");
       card.className = "card";
-      card.innerHTML = `<canvas></canvas><div class="card-body"><div class="car-name">${v.name}</div><span class="badge ${cls}">${label}</span></div>`;
+      card.innerHTML = `<div class="card-img-wrap"><canvas></canvas></div><div class="card-body"><div class="car-name">${v.name}</div><span class="badge ${cls}">${label}</span></div>`;
       grid.appendChild(card);
       drawPage(v.page, card.querySelector("canvas"));
     });
@@ -152,9 +152,12 @@ document.querySelectorAll(".pill").forEach(btn => {
   });
 });
 
-pdfjsLib.getDocument("cars.pdf").promise.then(doc => {
-  pdfDoc = doc;
-  render();
-});
+render();
+if (window.pdfjsLib) {
+  pdfjsLib.getDocument("cars.pdf").promise.then(doc => {
+    pdfDoc = doc;
+    render();
+  }).catch(err => console.error("PDF error:", err));
+}
 
 searchInput.addEventListener("input", render);

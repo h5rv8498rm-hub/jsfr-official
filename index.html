@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JSFR | Vehicle Database</title>
+  <title>JSFR | Official Portal</title>
   <link rel="stylesheet" href="style.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js/ajax/libs/pdf.js/3.11.174/pdf.min.js/ajax/libs/pdf.js/3.11.174/pdf.min.js/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
 <body>
   <aside class="sidebar">
@@ -29,10 +29,10 @@
       <h1>Banned Vehicles List</h1>
       <p class="subtitle">Civilian vehicle directory indicating whether a vehicle requires Ultra Banned Vehicle Exempt (UBVE) or Banned Vehicle Exempt (BVE).</p>
       <div class="notice">
-        If a vehicle is listed as <strong>UBVE</strong> or <strong>BVE</strong>, you are not permitted to drive it in civilian roleplay unless you hold the matching server exemption.
+        If a vehicle is listed as <strong>UBVE</strong> or <strong>BVE</strong>, you are not permitted to drive it in civilian roleplay unless you hold the matching server exemption. The <strong>Italica IT1</strong> is strictly prohibited.
       </div>
       <div class="controls">
-        <input type="text" id="searchInput" placeholder="Search vehicle name..." />
+        <input type="text" id="searchInput" placeholder="Search vehicle name (e.g. Fjader, Hessen, Dayton)..." />
         <button class="pill active" data-filter="all">All Vehicles</button>
         <button class="pill" data-filter="UBVE">Ultra Banned Exempt (UBVE)</button>
         <button class="pill" data-filter="BVE">Banned Exempt (BVE)</button>
@@ -42,19 +42,81 @@
     </section>
 
     <section id="rules" class="tab-content">
-      <h1>Roleplay Rules</h1>
-      <p class="subtitle">Server vehicle and driving guidelines for all civilian members.</p>
-      <ol class="rule-list">
-        <li>Do not spawn or operate UBVE or BVE vehicles without the required role.</li>
-        <li>Maintain realistic speeds and traffic laws inside city limits.</li>
-        <li>Commercial box trucks and utility karts require staff approval for events.</li>
-      </ol>
+      <h1>JoJe's Southwest Florida Roleplay — In-Game & Session Rules</h1>
+      <p class="subtitle">Please follow the guidelines below during sessions to keep roleplay realistic and enjoyable for everyone.</p>
+
+      <div class="rule-card">
+        <h3>Driving &amp; Speed Limits</h3>
+        <ul>
+          <li>Stay within the session's FRP speed limit. Exceeding <strong>80 to 120+ MPH</strong> will result in a kick, mark, or server ban depending on the speed.</li>
+          <li>Obey red lights, pull over during crashes to roleplay damage, and keep drift mode enabled when drifting.</li>
+          <li>Always spawn your vehicle in a parking spot or driveway rather than the middle of the road.</li>
+        </ul>
+      </div>
+
+      <div class="rule-card">
+        <h3>Law Enforcement &amp; Priorities</h3>
+        <ul>
+          <li>Cooperate with <strong>FMPD</strong> and law enforcement during traffic stops, show identification when asked, and follow their instructions.</li>
+          <li>Unauthorized criminal roleplay is not permitted. Evading arrest, joining the <strong>Criminal</strong> or <strong>ESS</strong> teams without roles, or running priorities without staff approval will lead to a mark and ban.</li>
+        </ul>
+      </div>
+
+      <div class="rule-card">
+        <h3>Vehicles &amp; Permissions</h3>
+        <ul>
+          <li>Check <strong>#banned-vehicles</strong> before spawning a car. Driving a <strong>{BVE}</strong>, <strong>{UBVE}</strong>, or offsale/limited vehicle without the proper role will result in a kick and mark.</li>
+          <li>Motorcycles and limousines require <strong>UBVE</strong>, dedicated permissions, or a host-approved slot. The <strong>Italica IT1</strong> is strictly prohibited.</li>
+        </ul>
+      </div>
+
+      <div class="rule-card">
+        <h3>Scene Etiquette &amp; Avatars</h3>
+        <ul>
+          <li>Keep your Roblox avatar realistic and stay in character during active scenes.</li>
+          <li>Do not interrupt ongoing roleplay, combat log to avoid a scene, or ignore staff directions.</li>
+          <li>Being removed from a session three times for breaking rules counts as <strong>Mass FRP</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="rule-card">
+        <h3>Blacklisted Roleplays</h3>
+        <ul>
+          <li>Gang roleplay, drug or alcohol roleplay, public shootings, gore, suicide, and any content that violates Roblox or Discord Terms of Service are strictly prohibited.</li>
+        </ul>
+      </div>
+
+      <div class="notice"><strong>JSFR Staff Team:</strong> Failing to follow these guidelines may result in a kick, mark, or server ban.</div>
     </section>
 
     <section id="faq" class="tab-content">
       <h1>Frequently Asked Questions</h1>
-      <p class="subtitle">Common questions regarding vehicle restrictions and exemptions.</p>
-      <div class="notice"><strong>How do I get UBVE or BVE access?</strong><br/>Check the server store or membership channels in the JSFR Discord server for exemption details.</div>
+      <p class="subtitle">Quick answers for common in-session roleplay scenarios and vehicle permissions.</p>
+
+      <div class="rule-card">
+        <h3>What is the FRP speed limit and what happens if I speed?</h3>
+        <p class="faq-text">Stay within the session's posted FRP speed limit. Going above <strong>80 MPH</strong> can earn a kick/mark, and reckless speeds of <strong>120+ MPH</strong> can result in a server ban from JSFR.</p>
+      </div>
+
+      <div class="rule-card">
+        <h3>How do I get UBVE or BVE vehicle access?</h3>
+        <p class="faq-text">Check the membership and perks channels in the <strong>JSFR Discord server</strong> to see how to obtain <strong>Banned Vehicle Exempt (BVE)</strong> or <strong>Ultra Banned Vehicle Exempt (UBVE)</strong> roles.</p>
+      </div>
+
+      <div class="rule-card">
+        <h3>Can I drive motorcycles, limousines, or offsale/limited cars?</h3>
+        <p class="faq-text">Offsale and limited vehicles require <strong>UBVE</strong> (unless specifically exempted). Motorcycles and limousines require <strong>UBVE</strong>, dedicated permissions, or a host-approved slot—and the <strong>Italica IT1</strong> is never allowed.</p>
+      </div>
+
+      <div class="rule-card">
+        <h3>How do I start a priority or join the Criminal / ESS team?</h3>
+        <p class="faq-text">You must hold the required team roles to join <strong>Criminal</strong> or <strong>ESS</strong>, and all priorities (such as pursuits, robberies, or car meets) require explicit <strong>staff approval</strong> before starting.</p>
+      </div>
+
+      <div class="rule-card">
+        <h3>What should I do during a crash or FMPD traffic stop?</h3>
+        <p class="faq-text">Pull over safely out of traffic, stay in character, roleplay vehicle damage, and follow all <strong>FMPD</strong> instructions (including showing ID when requested). Never combat log or interrupt other players' scenes.</p>
+      </div>
     </section>
   </main>
 

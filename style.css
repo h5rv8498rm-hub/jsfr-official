@@ -32,3 +32,11 @@ input:focus { outline: none; border-color: #fafafa; }
 .tab-content.active { display: block; }
 .rule-list { list-style: decimal; padding-left: 1.25rem; color: #d4d4d8; line-height: 1.8; }
 @media (max-width: 768px) { body { flex-direction: column; } .sidebar { width: 100%; height: auto; position: static; } }
+
+.rule-card { background: #121215; border: 1px solid #27272a; border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+.rule-card h3 { color: #fafafa; font-size: 1.05rem; margin-bottom: 0.65rem; }
+.rule-card ul { padding-left: 1.25rem; color: #d4d4d8; line-height: 1.7; }
+.rule-card li { margin-bottom: 0.35rem; }
+.faq-text { color: #d4d4d8; line-height: 1.6; font-size: 0.95rem; }
+.card-img-wrap { width: 100%; height: 150px; background: #18181b; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.card-img-wrap canvas { width: 100%; height: 100%; object-fit: cover; }

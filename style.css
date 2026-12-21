@@ -60,3 +60,9 @@ input:focus { outline: none; border-color: #fafafa; }
 .modal-desc { color: #a1a1aa; font-size: 0.9rem; margin: 1rem 0 1.25rem; line-height: 1.5; }
 .copy-btn { background: #fafafa; color: #09090b; border: none; padding: 0.65rem 1.1rem; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
 .copy-btn:hover { background: #e4e4e7; }
+
+/* Crisp, uncropped screenshot rendering */
+.card-img-wrap { height: auto !important; aspect-ratio: 16 / 9; background: #141417 !important; }
+.card-img-wrap canvas { width: 100% !important; height: 100% !important; object-fit: contain !important; }
+.modal-img-wrap { height: auto !important; aspect-ratio: 16 / 9; max-height: 360px; background: #141417 !important; }
+.modal-img-wrap canvas { width: 100% !important; height: 100% !important; object-fit: contain !important; }

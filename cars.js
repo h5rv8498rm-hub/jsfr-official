@@ -123,7 +123,7 @@ function switchTab(id, btn) {
   btn.classList.add("active");
 }
 
-async function drawPage(pageNum, canvas, scale = 0.75, wrap = null) {
+async function drawPage(pageNum, canvas, scale = 1.5, wrap = null) {
   if (!pdfDoc || !canvas) return;
   try {
     const page = await pdfDoc.getPage(pageNum);
@@ -142,7 +142,7 @@ const observer = new IntersectionObserver((entries) => {
     if (entry.isIntersecting && pdfDoc) {
       const wrap = entry.target;
       const pageNum = Number(wrap.dataset.page);
-      drawPage(pageNum, wrap.querySelector("canvas"), 0.75, wrap);
+      drawPage(pageNum, wrap.querySelector("canvas"), 1.5, wrap);
       observer.unobserve(wrap);
     }
   });
@@ -161,7 +161,7 @@ function openModal(v) {
     : "Approved for standard civilian roleplay without an exemption role.";
   document.getElementById("copyBtn").textContent = "Copy Vehicle Name";
   document.getElementById("carModal").classList.add("open");
-  drawPage(v.page, document.getElementById("modalCanvas"), 1.3);
+  drawPage(v.page, document.getElementById("modalCanvas"), 2.2);
 }
 
 function closeModal() {

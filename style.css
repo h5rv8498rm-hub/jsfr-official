@@ -66,3 +66,9 @@ input:focus { outline: none; border-color: #fafafa; }
 .card-img-wrap canvas { width: 100% !important; height: 100% !important; object-fit: contain !important; }
 .modal-img-wrap { height: auto !important; aspect-ratio: 16 / 9; max-height: 360px; background: #141417 !important; }
 .modal-img-wrap canvas { width: 100% !important; height: 100% !important; object-fit: contain !important; }
+
+/* Sleek monochrome showroom polish */
+.card { background: linear-gradient(180deg, #16161a 0%, #0e0e11 100%) !important; border: 1px solid #27272a !important; }
+.card:hover { border-color: #ffffff !important; box-shadow: 0 12px 30px rgba(255, 255, 255, 0.08) !important; }
+.badge.ubve { background: #ffffff !important; color: #09090b !important; box-shadow: 0 0 12px rgba(255,255,255,0.25); }
+.badge.bve { background: #27272a !important; color: #f4f4f5 !important; border: 1px solid #52525b !important; }

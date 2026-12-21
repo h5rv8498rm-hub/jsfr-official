@@ -82,3 +82,25 @@ input:focus { outline: none; border-color: #fafafa; }
 .price-list { list-style: none !important; padding-left: 0 !important; }
 .price-list li { padding: 0.55rem 0; border-bottom: 1px solid #27272a; color: #d4d4d8; font-size: 0.95rem; }
 .price-list li:last-child { border-bottom: none; }
+
+/* Civilian Portal Cool Upgrades */
+.stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-bottom: 1.5rem; }
+.stat-box { background: #121215; border: 1px solid #27272a; border-radius: 10px; padding: 0.9rem 1.1rem; }
+.stat-num { font-size: 1.4rem; font-weight: 800; color: #ffffff; letter-spacing: -0.02em; }
+.stat-label { font-size: 0.75rem; color: #71717a; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 0.2rem; font-weight: 600; }
+.sort-select { padding: 0.65rem 0.9rem; border-radius: 8px; border: 1px solid #27272a; background: #121215; color: #fafafa; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.sort-select:focus { outline: none; border-color: #ffffff; }
+.badge-row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.badge.ins { background: #18181b; color: #a1a1aa; border: 1px solid #27272a; font-weight: 600; }
+.table-wrap { overflow-x: auto; border: 1px solid #27272a; border-radius: 10px; background: #121215; margin-bottom: 1.5rem; }
+.frp-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; }
+.frp-table th { background: #18181b; color: #fafafa; padding: 0.9rem 1.1rem; border-bottom: 1px solid #27272a; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.frp-table td { padding: 0.85rem 1.1rem; border-bottom: 1px solid #1f1f23; color: #d4d4d8; }
+.frp-table tr:last-child td { border-bottom: none; }
+.frp-table tr:hover td { background: #16161a; }
+.sev-pill { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 5px; font-size: 0.75rem; font-weight: 700; }
+.sev-high { background: #fafafa; color: #09090b; }
+.sev-med { background: #27272a; color: #fafafa; border: 1px solid #3f3f46; }
+.modal-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.copy-btn.secondary { background: #18181b; color: #fafafa; border: 1px solid #3f3f46; }
+.copy-btn.secondary:hover { background: #27272a; }

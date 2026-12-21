@@ -18,6 +18,7 @@
     <button class="nav-btn active" onclick="switchTab('vehicles', this)">Banned Vehicles List</button>
     <div class="nav-label">Information</div>
     <button class="nav-btn" onclick="switchTab('rules', this)">Roleplay Rules</button>
+    <button class="nav-btn" onclick="switchTab('punishments', this)">FRP Speed &amp; Punishments</button>
     <button class="nav-btn" onclick="switchTab('faq', this)">Frequently Asked Questions</button>
     <div class="nav-label">Community</div>
     <button class="nav-btn" onclick="switchTab('links', this)">Official Links</button>
@@ -35,12 +36,18 @@
       <div class="notice">
         If a vehicle is listed as <strong>UBVE</strong> or <strong>BVE</strong>, you are not permitted to drive it in civilian roleplay unless you hold the matching server exemption. The <strong>Italica IT1</strong> is strictly prohibited.
       </div>
+      <div id="statsBar" class="stats-bar"></div>
       <div class="controls">
         <input type="text" id="searchInput" placeholder="Search vehicle name (e.g. Fjader, Hessen, Dayton)..." />
         <button class="pill active" data-filter="all">All Vehicles</button>
         <button class="pill" data-filter="UBVE">Ultra Banned Exempt (UBVE)</button>
         <button class="pill" data-filter="BVE">Banned Exempt (BVE)</button>
         <button class="pill" data-filter="Unrestricted">Unrestricted</button>
+        <select id="sortSelect" class="sort-select">
+          <option value="tier">Sort: Featured Tiers</option>
+          <option value="az">Sort: A &rarr; Z</option>
+          <option value="newest">Sort: Newest Year</option>
+        </select>
       </div>
       <div id="resultCount" class="result-count"></div>
       <div class="grid" id="vehicleGrid"></div>
@@ -94,9 +101,91 @@
       <div class="notice"><strong>JSFR Staff Team:</strong> Failing to follow these guidelines may result in a kick, mark, or server ban.</div>
     </section>
 
+
+    <section id="punishments" class="tab-content">
+      <h1>FRP Speed &amp; Punishment Chart</h1>
+      <p class="subtitle">Official civilian infraction reference for JoJe's Southwest Florida Roleplay sessions.</p>
+
+      <div class="notice">
+        <strong>Three-Strike Mass FRP Rule:</strong> Being removed from a session <strong>three (3) times</strong> for breaking rules counts as <strong>Mass FRP</strong> and results in a mark and session ban.
+      </div>
+
+      <div class="table-wrap">
+        <table class="frp-table">
+          <thead>
+            <tr>
+              <th>Infraction / Speed</th>
+              <th>Category</th>
+              <th>Session Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Exceeding 120+ MPH (Reckless / High-Speed FRP)</strong></td>
+              <td>Speed Limit</td>
+              <td><span class="sev-pill sev-high">Mass Kick / Mark + Ban</span></td>
+            </tr>
+            <tr>
+              <td><strong>Exceeding 80+ MPH (Above Session FRP Limit)</strong></td>
+              <td>Speed Limit</td>
+              <td><span class="sev-pill sev-med">Kick + Mark</span></td>
+            </tr>
+            <tr>
+              <td><strong>Driving BVE / UBVE / Offsale Vehicle Without Role</strong></td>
+              <td>Vehicle Permissions</td>
+              <td><span class="sev-pill sev-high">Kick + Mark</span></td>
+            </tr>
+            <tr>
+              <td><strong>Spawning Italica IT1 or Unapproved Bike / Limo</strong></td>
+              <td>Vehicle Permissions</td>
+              <td><span class="sev-pill sev-high">Kick + Mark</span></td>
+            </tr>
+            <tr>
+              <td><strong>Evading LEO Arrest / Traffic Pull-Over</strong></td>
+              <td>Law Enforcement</td>
+              <td><span class="sev-pill sev-high">Mark + Ban (From Session)</span></td>
+            </tr>
+            <tr>
+              <td><strong>Joining Criminal or ESS Team Without Roles</strong></td>
+              <td>Team Permissions</td>
+              <td><span class="sev-pill sev-high">Mark + Ban (From Session)</span></td>
+            </tr>
+            <tr>
+              <td><strong>Running Priorities Without Staff Approval</strong></td>
+              <td>Priorities</td>
+              <td><span class="sev-pill sev-high">Mark + Ban (From Session)</span></td>
+            </tr>
+            <tr>
+              <td><strong>Running Red Lights / Failing to Roleplay Crashes</strong></td>
+              <td>Traffic / FRP</td>
+              <td><span class="sev-pill sev-med">Kick + Mark</span></td>
+            </tr>
+            <tr>
+              <td><strong>Blacklisted Roleplays (Gang, Drugs/Alcohol, Gore, ToS)</strong></td>
+              <td>Zero Tolerance</td>
+              <td><span class="sev-pill sev-high">Immediate Ban from JSFR</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rule-card">
+        <h3>Civilian Insurance &amp; Experience Roles</h3>
+        <ul>
+          <li><strong>Regular Insurance:</strong> Covers all standard unrestricted civilian vehicles during normal roleplay sessions.</li>
+          <li><strong>BVE &amp; UBVE Exemptions:</strong> Required before spawning restricted sports, widebody, hypercar, or limited vehicles.</li>
+          <li><strong>Experience Roles:</strong> Certain specialized scenes and high-tier civilian operations require verified server experience roles.</li>
+        </ul>
+      </div>
+    </section>
+
     <section id="faq" class="tab-content">
       <h1>Frequently Asked Questions</h1>
       <p class="subtitle">Quick answers for common in-session roleplay scenarios and vehicle permissions.</p>
+      <div class="rule-card">
+        <h3>How do Regular Insurance and Experience Roles work?</h3>
+        <p class="faq-text">All civilian vehicles on this list fall under <strong>Regular Insurance</strong> during standard sessions. Always carry valid insurance and check whether a vehicle requires <strong>BVE</strong>, <strong>UBVE</strong>, or an <strong>Experience Role</strong> before spawning so you aren't kicked or marked during a traffic stop.</p>
+      </div>
 
       <div class="rule-card">
         <h3>What is the FRP speed limit and what happens if I speed?</h3>
@@ -207,7 +296,7 @@
         <h2 id="modalTitle"></h2>
         <div id="modalBadge" class="badge"></div>
         <p id="modalDesc" class="modal-desc"></p>
-        <button id="copyBtn" class="copy-btn" onclick="copyCarName()">Copy Vehicle Name</button>
+        <div class="modal-actions"><button id="copyBtn" class="copy-btn" onclick="copyCarName()">Copy Vehicle Name</button><button id="copyLinkBtn" class="copy-btn secondary" onclick="copyCarLink()">Copy Direct Link</button></div>
       </div>
     </div>
   </div>

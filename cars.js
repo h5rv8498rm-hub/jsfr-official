@@ -106,15 +106,31 @@ const rawVehicles = [
 
 const vehicles = rawVehicles.map(row => {
   const [name, status, page] = row.split("|").map(s => s.trim());
-  return { name, status, page: Number(page) };
+  const yearMatch = name.match(/^(\d{4})/);
+  return { name, status, page: Number(page), year: yearMatch ? Number(yearMatch[1]) : 0 };
 });
 
 let pdfDoc = null;
 let currentFilter = "all";
+let currentSort = "tier";
 let selectedCarName = "";
 const grid = document.getElementById("vehicleGrid");
 const searchInput = document.getElementById("searchInput");
 const resultCount = document.getElementById("resultCount");
+const statsBar = document.getElementById("statsBar");
+const sortSelect = document.getElementById("sortSelect");
+
+if (statsBar) {
+  const ubveCount = vehicles.filter(v => v.status === "UBVE").length;
+  const bveCount = vehicles.filter(v => v.status === "BVE").length;
+  const freeCount = vehicles.filter(v => v.status === "Unrestricted").length;
+  statsBar.innerHTML = `
+    <div class="stat-box"><div class="stat-num">${vehicles.length}</div><div class="stat-label">Total Cataloged</div></div>
+    <div class="stat-box"><div class="stat-num">${ubveCount}</div><div class="stat-label">UBVE Required</div></div>
+    <div class="stat-box"><div class="stat-num">${bveCount}</div><div class="stat-label">BVE Required</div></div>
+    <div class="stat-box"><div class="stat-num">${freeCount}</div><div class="stat-label">Unrestricted</div></div>
+  `;
+}
 
 function switchTab(id, btn) {
   document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
@@ -151,13 +167,15 @@ function openModal(v) {
   document.getElementById("modalTitle").textContent = v.name;
   const badge = document.getElementById("modalBadge");
   badge.className = "badge " + (v.status === "UBVE" ? "ubve" : v.status === "BVE" ? "bve" : "free");
-  badge.textContent = v.status === "UBVE" ? "Ultra Banned Vehicle Exempt (UBVE)" : v.status === "BVE" ? "Banned Vehicle Exempt (BVE)" : "Unrestricted";
+  badge.textContent = v.status === "UBVE" ? "Ultra Banned Vehicle Exempt (UBVE)" : v.status === "BVE" ? "Banned Vehicle Exempt (BVE)" : "Unrestricted • Regular Insurance";
   document.getElementById("modalDesc").textContent = v.status === "UBVE"
     ? "Requires the Ultra Banned Vehicle Exempt (UBVE) role or a host-approved slot to drive in JoJe's Southwest Florida Roleplay sessions."
     : v.status === "BVE"
     ? "Requires the Banned Vehicle Exempt (BVE) role or higher to operate in civilian roleplay."
-    : "Approved for standard civilian roleplay without an exemption role.";
+    : "Approved for standard civilian roleplay with Regular Insurance (no BVE or UBVE role needed).";
   document.getElementById("copyBtn").textContent = "Copy Vehicle Name";
+  const linkBtn = document.getElementById("copyLinkBtn");
+  if (linkBtn) linkBtn.textContent = "Copy Direct Link";
   document.getElementById("carModal").classList.add("open");
   drawPage(v.page, document.getElementById("modalCanvas"), 2.2);
 }
@@ -171,17 +189,30 @@ function copyCarName() {
   document.getElementById("copyBtn").textContent = "Copied!";
 }
 
+function copyCarLink() {
+  const url = `${window.location.origin}${window.location.pathname}?car=${encodeURIComponent(selectedCarName)}`;
+  navigator.clipboard.writeText(url);
+  document.getElementById("copyLinkBtn").textContent = "Link Copied!";
+}
+
 function render() {
   const q = searchInput.value.toLowerCase();
-  const filtered = vehicles.filter(v => v.name.toLowerCase().includes(q) && (currentFilter === "all" || v.status === currentFilter));
+  let filtered = vehicles.filter(v => v.name.toLowerCase().includes(q) && (currentFilter === "all" || v.status === currentFilter));
+
+  if (currentSort === "az") {
+    filtered = [...filtered].sort((a, b) => a.name.localeCompare(b.name));
+  } else if (currentSort === "newest") {
+    filtered = [...filtered].sort((a, b) => b.year - a.year);
+  }
+
   if (resultCount) resultCount.textContent = `Showing ${filtered.length} vehicle${filtered.length === 1 ? "" : "s"}`;
   grid.innerHTML = "";
   filtered.forEach(v => {
     const cls = v.status === "UBVE" ? "ubve" : v.status === "BVE" ? "bve" : "free";
-    const label = v.status === "UBVE" ? "Ultra Banned Vehicle Exempt (UBVE)" : v.status === "BVE" ? "Banned Vehicle Exempt (BVE)" : "Unrestricted";
+    const label = v.status === "UBVE" ? "UBVE" : v.status === "BVE" ? "BVE" : "Unrestricted";
     const card = document.createElement("div");
     card.className = "card";
-    card.innerHTML = `<div class="card-img-wrap" data-page="${v.page}"><canvas></canvas></div><div class="card-body"><div class="car-name">${v.name}</div><span class="badge ${cls}">${label}</span></div>`;
+    card.innerHTML = `<div class="card-img-wrap" data-page="${v.page}"><canvas></canvas></div><div class="card-body"><div class="car-name">${v.name}</div><div class="badge-row"><span class="badge ${cls}">${label}</span><span class="badge ins">Regular Insurance</span></div></div>`;
     card.addEventListener("click", () => openModal(v));
     grid.appendChild(card);
     if (pdfDoc) {
@@ -199,12 +230,25 @@ document.querySelectorAll(".pill").forEach(btn => {
   });
 });
 
+if (sortSelect) {
+  sortSelect.addEventListener("change", () => {
+    currentSort = sortSelect.value;
+    render();
+  });
+}
+
 render();
 
 if (window.pdfjsLib) {
   pdfjsLib.getDocument("cars.pdf").promise.then(doc => {
     pdfDoc = doc;
     document.querySelectorAll(".card-img-wrap").forEach(wrap => observer.observe(wrap));
+    const params = new URLSearchParams(window.location.search);
+    const carParam = params.get("car");
+    if (carParam) {
+      const match = vehicles.find(v => v.name.toLowerCase() === carParam.toLowerCase());
+      if (match) openModal(match);
+    }
   });
 }
 

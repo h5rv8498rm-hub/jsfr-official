@@ -1,7 +1,7 @@
-const WORKER_URL = "https://cloudflare.com/pdf.worker.min.js";
-if (window.pdfjsLib) { pdfjsLib.GlobalWorkerOptions.workerSrc = WORKER_URL; }
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const WORKER_URL = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+if (window.pdfjsLib) {
+  pdfjsLib.GlobalWorkerOptions.workerSrc = WORKER_URL;
+}
 
 const rawVehicles = [
   "2026 Ahlren Fjader Ultimate | UBVE | 2",
@@ -101,7 +101,7 @@ const rawVehicles = [
   "2025 York Sentinel XL | Unrestricted | 97",
   "1992 York Magnus | Unrestricted | 98",
   "2024 York Allison-Magnus 420R | BVE | 99",
-  "2018 York Y-70 | UBVE | 100"
+  "2018 York Y-70 | UBVE | 100" 
 ];
 
 const vehicles = rawVehicles.map(row => {
@@ -132,7 +132,9 @@ async function drawPage(pageNum, canvas, scale = 0.75, wrap = null) {
     canvas.height = viewport.height;
     await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
     if (wrap) wrap.classList.add("loaded");
-  } catch (e) {}
+  } catch (e) {
+    console.error("Page render error:", e);
+  }
 }
 
 const observer = new IntersectionObserver((entries) => {
@@ -144,7 +146,7 @@ const observer = new IntersectionObserver((entries) => {
       observer.unobserve(wrap);
     }
   });
-}, { rootMargin: "200px" });
+}, { rootMargin: "250px" });
 
 function openModal(v) {
   selectedCarName = v.name;
@@ -153,7 +155,7 @@ function openModal(v) {
   badge.className = "badge " + (v.status === "UBVE" ? "ubve" : v.status === "BVE" ? "bve" : "free");
   badge.textContent = v.status === "UBVE" ? "Ultra Banned Vehicle Exempt (UBVE)" : v.status === "BVE" ? "Banned Vehicle Exempt (BVE)" : "Unrestricted";
   document.getElementById("modalDesc").textContent = v.status === "UBVE"
-    ? "Requires the Ultra Banned Vehicle Exempt (UBVE) role or a host-approved slot to drive in JSFR sessions."
+    ? "Requires the Ultra Banned Vehicle Exempt (UBVE) role or a host-approved slot to drive in JoJe's Southwest Florida Roleplay sessions."
     : v.status === "BVE"
     ? "Requires the Banned Vehicle Exempt (BVE) role or higher to operate in civilian roleplay."
     : "Approved for standard civilian roleplay without an exemption role.";
@@ -205,7 +207,7 @@ if (window.pdfjsLib) {
   pdfjsLib.getDocument("cars.pdf").promise.then(doc => {
     pdfDoc = doc;
     document.querySelectorAll(".card-img-wrap").forEach(wrap => observer.observe(wrap));
-  });
+  }).catch(err => console.error("PDF load error:", err));
 }
 
 searchInput.addEventListener("input", render);

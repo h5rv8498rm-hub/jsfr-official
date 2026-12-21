@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>JSFR | Official Portal</title>
   <link rel="stylesheet" href="style.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cloudflare.com/pdf.min.js"></script>
 </head>
 <body>
   <aside class="sidebar">
@@ -38,6 +38,7 @@
         <button class="pill" data-filter="BVE">Banned Exempt (BVE)</button>
         <button class="pill" data-filter="Unrestricted">Unrestricted</button>
       </div>
+      <div id="resultCount" class="result-count"></div>
       <div class="grid" id="vehicleGrid"></div>
     </section>
 
@@ -119,6 +120,20 @@
       </div>
     </section>
   </main>
+
+  
+  <div id="carModal" class="modal" onclick="if(event.target===this)closeModal()">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div class="modal-img-wrap"><canvas id="modalCanvas"></canvas></div>
+      <div class="modal-body">
+        <h2 id="modalTitle"></h2>
+        <div id="modalBadge" class="badge"></div>
+        <p id="modalDesc" class="modal-desc"></p>
+        <button id="copyBtn" class="copy-btn" onclick="copyCarName()">Copy Vehicle Name</button>
+      </div>
+    </div>
+  </div>
 
   <script src="cars.js"></script>
 </body>

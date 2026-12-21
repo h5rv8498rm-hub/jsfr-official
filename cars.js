@@ -1,3 +1,6 @@
+const WORKER_URL = "https://cloudflare.com/pdf.worker.min.js";
+if (window.pdfjsLib) { pdfjsLib.GlobalWorkerOptions.workerSrc = WORKER_URL; }
+
 pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
 const rawVehicles = [
@@ -108,8 +111,10 @@ const vehicles = rawVehicles.map(row => {
 
 let pdfDoc = null;
 let currentFilter = "all";
+let selectedCarName = "";
 const grid = document.getElementById("vehicleGrid");
 const searchInput = document.getElementById("searchInput");
+const resultCount = document.getElementById("resultCount");
 
 function switchTab(id, btn) {
   document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
@@ -118,29 +123,71 @@ function switchTab(id, btn) {
   btn.classList.add("active");
 }
 
-async function drawPage(pageNum, canvas) {
-  if (!pdfDoc) return;
-  const page = await pdfDoc.getPage(pageNum);
-  const viewport = page.getViewport({ scale: 0.65 });
-  canvas.width = viewport.width;
-  canvas.height = viewport.height;
-  await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+async function drawPage(pageNum, canvas, scale = 0.75, wrap = null) {
+  if (!pdfDoc || !canvas) return;
+  try {
+    const page = await pdfDoc.getPage(pageNum);
+    const viewport = page.getViewport({ scale });
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+    await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+    if (wrap) wrap.classList.add("loaded");
+  } catch (e) {}
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && pdfDoc) {
+      const wrap = entry.target;
+      const pageNum = Number(wrap.dataset.page);
+      drawPage(pageNum, wrap.querySelector("canvas"), 0.75, wrap);
+      observer.unobserve(wrap);
+    }
+  });
+}, { rootMargin: "200px" });
+
+function openModal(v) {
+  selectedCarName = v.name;
+  document.getElementById("modalTitle").textContent = v.name;
+  const badge = document.getElementById("modalBadge");
+  badge.className = "badge " + (v.status === "UBVE" ? "ubve" : v.status === "BVE" ? "bve" : "free");
+  badge.textContent = v.status === "UBVE" ? "Ultra Banned Vehicle Exempt (UBVE)" : v.status === "BVE" ? "Banned Vehicle Exempt (BVE)" : "Unrestricted";
+  document.getElementById("modalDesc").textContent = v.status === "UBVE"
+    ? "Requires the Ultra Banned Vehicle Exempt (UBVE) role or a host-approved slot to drive in JSFR sessions."
+    : v.status === "BVE"
+    ? "Requires the Banned Vehicle Exempt (BVE) role or higher to operate in civilian roleplay."
+    : "Approved for standard civilian roleplay without an exemption role.";
+  document.getElementById("copyBtn").textContent = "Copy Vehicle Name";
+  document.getElementById("carModal").classList.add("open");
+  drawPage(v.page, document.getElementById("modalCanvas"), 1.3);
+}
+
+function closeModal() {
+  document.getElementById("carModal").classList.remove("open");
+}
+
+function copyCarName() {
+  navigator.clipboard.writeText(selectedCarName);
+  document.getElementById("copyBtn").textContent = "Copied!";
 }
 
 function render() {
   const q = searchInput.value.toLowerCase();
+  const filtered = vehicles.filter(v => v.name.toLowerCase().includes(q) && (currentFilter === "all" || v.status === currentFilter));
+  if (resultCount) resultCount.textContent = `Showing ${filtered.length} vehicle${filtered.length === 1 ? "" : "s"}`;
   grid.innerHTML = "";
-  vehicles
-    .filter(v => v.name.toLowerCase().includes(q) && (currentFilter === "all" || v.status === currentFilter))
-    .forEach(v => {
-      const cls = v.status === "UBVE" ? "ubve" : v.status === "BVE" ? "bve" : "free";
-      const label = v.status === "UBVE" ? "Ultra Banned Vehicle Exempt (UBVE)" : v.status === "BVE" ? "Banned Vehicle Exempt (BVE)" : "Unrestricted";
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `<div class="card-img-wrap"><canvas></canvas></div><div class="card-body"><div class="car-name">${v.name}</div><span class="badge ${cls}">${label}</span></div>`;
-      grid.appendChild(card);
-      drawPage(v.page, card.querySelector("canvas"));
-    });
+  filtered.forEach(v => {
+    const cls = v.status === "UBVE" ? "ubve" : v.status === "BVE" ? "bve" : "free";
+    const label = v.status === "UBVE" ? "Ultra Banned Vehicle Exempt (UBVE)" : v.status === "BVE" ? "Banned Vehicle Exempt (BVE)" : "Unrestricted";
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `<div class="card-img-wrap" data-page="${v.page}"><canvas></canvas></div><div class="card-body"><div class="car-name">${v.name}</div><span class="badge ${cls}">${label}</span></div>`;
+    card.addEventListener("click", () => openModal(v));
+    grid.appendChild(card);
+    if (pdfDoc) {
+      observer.observe(card.querySelector(".card-img-wrap"));
+    }
+  });
 }
 
 document.querySelectorAll(".pill").forEach(btn => {
@@ -153,11 +200,12 @@ document.querySelectorAll(".pill").forEach(btn => {
 });
 
 render();
+
 if (window.pdfjsLib) {
   pdfjsLib.getDocument("cars.pdf").promise.then(doc => {
     pdfDoc = doc;
-    render();
-  }).catch(err => console.error("PDF error:", err));
+    document.querySelectorAll(".card-img-wrap").forEach(wrap => observer.observe(wrap));
+  });
 }
 
 searchInput.addEventListener("input", render);

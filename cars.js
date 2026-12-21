@@ -1,4 +1,4 @@
-pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cloudflare.com/pdf.worker.min.js/pdf.worker.min.js";
+pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
 const rawVehicles = [
   "2026 Ahlren Fjader Ultimate | UBVE | 2",

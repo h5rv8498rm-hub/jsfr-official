@@ -72,3 +72,13 @@ input:focus { outline: none; border-color: #fafafa; }
 .card:hover { border-color: #ffffff !important; box-shadow: 0 12px 30px rgba(255, 255, 255, 0.08) !important; }
 .badge.ubve { background: #ffffff !important; color: #09090b !important; box-shadow: 0 0 12px rgba(255,255,255,0.25); }
 .badge.bve { background: #27272a !important; color: #f4f4f5 !important; border: 1px solid #52525b !important; }
+
+.section-heading { font-size: 1rem; color: #a1a1aa; text-transform: uppercase; letter-spacing: 0.06em; margin: 1.75rem 0 0.85rem; }
+.link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.9rem; }
+.link-card { display: flex; flex-direction: column; gap: 0.3rem; background: #121215; border: 1px solid #27272a; border-radius: 10px; padding: 1rem 1.15rem; text-decoration: none; color: #fafafa; transition: transform 0.15s ease, border-color 0.15s ease; }
+.link-card:hover { transform: translateY(-3px); border-color: #ffffff; background: #18181b; }
+.link-card span { color: #71717a; font-size: 0.85rem; }
+.partner-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.price-list { list-style: none !important; padding-left: 0 !important; }
+.price-list li { padding: 0.55rem 0; border-bottom: 1px solid #27272a; color: #d4d4d8; font-size: 0.95rem; }
+.price-list li:last-child { border-bottom: none; }

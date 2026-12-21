@@ -1,0 +1,34 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #09090b; color: #fafafa; display: flex; min-height: 100vh; }
+.sidebar { width: 260px; background: #0c0c0e; border-right: 1px solid #27272a; padding: 1.5rem 1rem; flex-shrink: 0; position: sticky; top: 0; height: 100vh; }
+.brand { display: flex; align-items: center; gap: 0.75rem; font-weight: 700; font-size: 1.05rem; padding-bottom: 1.25rem; border-bottom: 1px solid #27272a; margin-bottom: 1.25rem; }
+.brand img { width: 32px; height: 32px; border-radius: 6px; object-fit: cover; background: #27272a; }
+.nav-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: #71717a; margin: 1rem 0 0.5rem 0.5rem; font-weight: 700; }
+.nav-btn { display: block; width: 100%; text-align: left; background: none; border: none; color: #a1a1aa; padding: 0.6rem 0.75rem; border-radius: 6px; cursor: pointer; font-size: 0.9rem; margin-bottom: 0.25rem; }
+.nav-btn:hover { background: #18181b; color: #fff; }
+.nav-btn.active { background: #fafafa; color: #09090b; font-weight: 600; }
+.main { flex: 1; max-width: 1150px; padding: 2rem 2.5rem; }
+.banner { width: 100%; height: 210px; border-radius: 12px; overflow: hidden; border: 1px solid #27272a; margin-bottom: 2rem; background: #18181b; position: relative; }
+.banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+h1 { font-size: 2rem; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+.subtitle { color: #a1a1aa; margin-bottom: 1.5rem; line-height: 1.5; }
+.notice { background: #121215; border: 1px solid #27272a; border-left: 3px solid #fafafa; padding: 1rem 1.25rem; border-radius: 8px; margin-bottom: 2rem; color: #d4d4d8; font-size: 0.9rem; line-height: 1.5; }
+.controls { display: flex; gap: 0.75rem; margin-bottom: 1.5rem; flex-wrap: wrap; align-items: center; }
+input { flex: 1; min-width: 240px; padding: 0.7rem 1rem; border-radius: 8px; border: 1px solid #27272a; background: #121215; color: #fff; font-size: 0.95rem; }
+input:focus { outline: none; border-color: #fafafa; }
+.pill { padding: 0.65rem 1rem; border-radius: 8px; border: 1px solid #27272a; background: #121215; color: #a1a1aa; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+.pill.active { background: #fafafa; color: #09090b; border-color: #fafafa; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+.card { background: #121215; border: 1px solid #27272a; border-radius: 10px; overflow: hidden; transition: border-color 0.15s; }
+.card:hover { border-color: #fafafa; }
+.card canvas { width: 100%; height: 145px; object-fit: cover; background: #18181b; display: block; }
+.card-body { padding: 1rem; }
+.car-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.6rem; color: #fafafa; }
+.badge { display: inline-block; padding: 0.25rem 0.6rem; border-radius: 5px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.03em; }
+.ubve { background: #fafafa; color: #09090b; }
+.bve { background: #27272a; color: #fafafa; border: 1px solid #3f3f46; }
+.free { background: transparent; color: #71717a; border: 1px solid #27272a; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+.rule-list { list-style: decimal; padding-left: 1.25rem; color: #d4d4d8; line-height: 1.8; }
+@media (max-width: 768px) { body { flex-direction: column; } .sidebar { width: 100%; height: auto; position: static; } }

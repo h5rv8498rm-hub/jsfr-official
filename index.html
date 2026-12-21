@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JSFR | Vehicle Database</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cloudflare.com/pdf.min.js/pdf.min.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="logo.jpg" alt="JSFR Logo" onerror="this.style.display='none'" />
+      <span>JSFR Roleplay</span>
+    </div>
+    <div class="nav-label">Vehicle Database</div>
+    <button class="nav-btn active" onclick="switchTab('vehicles', this)">Banned Vehicles List</button>
+    <div class="nav-label">Information</div>
+    <button class="nav-btn" onclick="switchTab('rules', this)">Roleplay Rules</button>
+    <button class="nav-btn" onclick="switchTab('faq', this)">Frequently Asked Questions</button>
+  </aside>
+
+  <main class="main">
+    <div class="banner">
+      <img src="banner.png" alt="JSFR Banner" onerror="this.parentElement.style.display='none'" />
+    </div>
+
+    <section id="vehicles" class="tab-content active">
+      <h1>Banned Vehicles List</h1>
+      <p class="subtitle">Civilian vehicle directory indicating whether a vehicle requires Ultra Banned Vehicle Exempt (UBVE) or Banned Vehicle Exempt (BVE).</p>
+      <div class="notice">
+        If a vehicle is listed as <strong>UBVE</strong> or <strong>BVE</strong>, you are not permitted to drive it in civilian roleplay unless you hold the matching server exemption.
+      </div>
+      <div class="controls">
+        <input type="text" id="searchInput" placeholder="Search vehicle name..." />
+        <button class="pill active" data-filter="all">All Vehicles</button>
+        <button class="pill" data-filter="UBVE">Ultra Banned Exempt (UBVE)</button>
+        <button class="pill" data-filter="BVE">Banned Exempt (BVE)</button>
+        <button class="pill" data-filter="Unrestricted">Unrestricted</button>
+      </div>
+      <div class="grid" id="vehicleGrid"></div>
+    </section>
+
+    <section id="rules" class="tab-content">
+      <h1>Roleplay Rules</h1>
+      <p class="subtitle">Server vehicle and driving guidelines for all civilian members.</p>
+      <ol class="rule-list">
+        <li>Do not spawn or operate UBVE or BVE vehicles without the required role.</li>
+        <li>Maintain realistic speeds and traffic laws inside city limits.</li>
+        <li>Commercial box trucks and utility karts require staff approval for events.</li>
+      </ol>
+    </section>
+
+    <section id="faq" class="tab-content">
+      <h1>Frequently Asked Questions</h1>
+      <p class="subtitle">Common questions regarding vehicle restrictions and exemptions.</p>
+      <div class="notice"><strong>How do I get UBVE or BVE access?</strong><br/>Check the server store or membership channels in the JSFR Discord server for exemption details.</div>
+    </section>
+  </main>
+
+  <script src="cars.js"></script>
+</body>
+</html>

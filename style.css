@@ -104,3 +104,10 @@ input:focus { outline: none; border-color: #fafafa; }
 .modal-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
 .copy-btn.secondary { background: #18181b; color: #fafafa; border: 1px solid #3f3f46; }
 .copy-btn.secondary:hover { background: #27272a; }
+
+.brand-bar { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1.15rem; }
+.brand-chip { background: #121215; border: 1px solid #27272a; color: #a1a1aa; padding: 0.4rem 0.75rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+.brand-chip:hover { border-color: #71717a; color: #fafafa; }
+.brand-chip.active { background: #27272a; border-color: #fafafa; color: #ffffff; }
+.top-btn { display: none; position: fixed; bottom: 24px; right: 24px; background: #fafafa; color: #09090b; border: none; padding: 0.65rem 1rem; border-radius: 999px; font-weight: 700; font-size: 0.85rem; cursor: pointer; box-shadow: 0 8px 20px rgba(0,0,0,0.6); z-index: 900; }
+.top-btn:hover { background: #e4e4e7; transform: translateY(-2px); }

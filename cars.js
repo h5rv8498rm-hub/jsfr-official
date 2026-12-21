@@ -107,11 +107,13 @@ const rawVehicles = [
 const vehicles = rawVehicles.map(row => {
   const [name, status, page] = row.split("|").map(s => s.trim());
   const yearMatch = name.match(/^(\d{4})/);
-  return { name, status, page: Number(page), year: yearMatch ? Number(yearMatch[1]) : 0 };
+  const cleanName = name.replace(/^\d{4}\s+/, "");
+  return { name, cleanName, status, page: Number(page), year: yearMatch ? Number(yearMatch[1]) : 0 };
 });
 
 let pdfDoc = null;
 let currentFilter = "all";
+let currentBrand = "all";
 let currentSort = "tier";
 let selectedCarName = "";
 const grid = document.getElementById("vehicleGrid");
@@ -197,10 +199,10 @@ function copyCarLink() {
 
 function render() {
   const q = searchInput.value.toLowerCase();
-  let filtered = vehicles.filter(v => v.name.toLowerCase().includes(q) && (currentFilter === "all" || v.status === currentFilter));
+  let filtered = vehicles.filter(v => v.name.toLowerCase().includes(q) && (currentFilter === "all" || v.status === currentFilter) && (currentBrand === "all" || v.cleanName.toLowerCase().startsWith(currentBrand.toLowerCase())));
 
   if (currentSort === "az") {
-    filtered = [...filtered].sort((a, b) => a.name.localeCompare(b.name));
+    filtered = [...filtered].sort((a, b) => a.cleanName.localeCompare(b.cleanName));
   } else if (currentSort === "newest") {
     filtered = [...filtered].sort((a, b) => b.year - a.year);
   }
@@ -253,3 +255,17 @@ if (window.pdfjsLib) {
 }
 
 searchInput.addEventListener("input", render);
+
+document.querySelectorAll(".brand-chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".brand-chip").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentBrand = btn.dataset.brand;
+    render();
+  });
+});
+
+window.addEventListener("scroll", () => {
+  const topBtn = document.getElementById("topBtn");
+  if (topBtn) topBtn.style.display = window.scrollY > 400 ? "block" : "none";
+});

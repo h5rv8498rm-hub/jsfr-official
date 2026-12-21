@@ -49,6 +49,16 @@
           <option value="newest">Sort: Newest Year</option>
         </select>
       </div>
+            <div id="brandBar" class="brand-bar">
+        <button class="brand-chip active" data-brand="all">All Brands</button>
+        <button class="brand-chip" data-brand="Stratton">Stratton</button>
+        <button class="brand-chip" data-brand="Dayton">Dayton</button>
+        <button class="brand-chip" data-brand="Hessen">Hessen</button>
+        <button class="brand-chip" data-brand="Spritzer">Spritzer</button>
+        <button class="brand-chip" data-brand="Italica">Italica</button>
+        <button class="brand-chip" data-brand="Bayerlein">Bayerlein</button>
+        <button class="brand-chip" data-brand="Daisen">Daisen</button>
+      </div>
       <div id="resultCount" class="result-count"></div>
       <div class="grid" id="vehicleGrid"></div>
     </section>
@@ -302,5 +312,6 @@
   </div>
 
   <script src="cars.js"></script>
+  <button id="topBtn" class="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">&uarr; Top</button>
 </body>
 </html>

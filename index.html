@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JSFR | Vehicle Lookup</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cloudflare.com/pdf.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>JSFR Vehicle List</h1>
+    <p>Search any vehicle to check if it is Banned, Ultra Banned, or Unrestricted.</p>
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Search car name..." />
+      <select id="statusFilter">
+        <option value="all">All Vehicles</option>
+        <option value="Ultra Banned">Ultra Banned</option>
+        <option value="Banned">Banned</option>
+        <option value="Unrestricted">Unrestricted</option>
+      </select>
+    </div>
+    <div class="grid" id="vehicleGrid"></div>
+  </div>
+  <script src="cars.js"></script>
+</body>
+</html>

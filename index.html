@@ -28,6 +28,7 @@
   <main class="main">
     <div class="banner">
       <img src="banner.png" alt="JSFR Banner" onerror="this.parentElement.style.display='none'" />
+      <div class="banner-badge">Official Civilian Portal &bull; SWFL Revamp</div>
     </div>
 
     <section id="vehicles" class="tab-content active">
@@ -38,7 +39,7 @@
       </div>
       <div id="statsBar" class="stats-bar"></div>
       <div class="controls">
-        <input type="text" id="searchInput" placeholder="Search vehicle name (e.g. Fjader, Hessen, Dayton)..." />
+        <input type="text" id="searchInput" placeholder="Search vehicle name... (Press / to focus)" />
         <button class="pill active" data-filter="all">All Vehicles</button>
         <button class="pill" data-filter="UBVE">Ultra Banned Exempt (UBVE)</button>
         <button class="pill" data-filter="BVE">Banned Exempt (BVE)</button>
@@ -192,35 +193,35 @@
     <section id="faq" class="tab-content">
       <h1>Frequently Asked Questions</h1>
       <p class="subtitle">Quick answers for common in-session roleplay scenarios and vehicle permissions.</p>
-      <div class="rule-card">
-        <h3>How do Regular Insurance and Experience Roles work?</h3>
+      <details class="faq-item">
+        <summary>How do Regular Insurance and Experience Roles work?</summary>
         <p class="faq-text">All civilian vehicles on this list fall under <strong>Regular Insurance</strong> during standard sessions. Always carry valid insurance and check whether a vehicle requires <strong>BVE</strong>, <strong>UBVE</strong>, or an <strong>Experience Role</strong> before spawning so you aren't kicked or marked during a traffic stop.</p>
-      </div>
+      </details>
 
-      <div class="rule-card">
-        <h3>What is the FRP speed limit and what happens if I speed?</h3>
+      <details class="faq-item">
+        <summary>What is the FRP speed limit and what happens if I speed?</summary>
         <p class="faq-text">Stay within the session's posted FRP speed limit. Going above <strong>80 MPH</strong> can earn a kick/mark, and reckless speeds of <strong>120+ MPH</strong> can result in a server ban from JSFR.</p>
-      </div>
+      </details>
 
-      <div class="rule-card">
-        <h3>How do I get UBVE or BVE vehicle access?</h3>
+      <details class="faq-item">
+        <summary>How do I get UBVE or BVE vehicle access?</summary>
         <p class="faq-text">Check the membership and perks channels in the <strong>JSFR Discord server</strong> to see how to obtain <strong>Banned Vehicle Exempt (BVE)</strong> or <strong>Ultra Banned Vehicle Exempt (UBVE)</strong> roles.</p>
-      </div>
+      </details>
 
-      <div class="rule-card">
-        <h3>Can I drive motorcycles, limousines, or offsale/limited cars?</h3>
+      <details class="faq-item">
+        <summary>Can I drive motorcycles, limousines, or offsale/limited cars?</summary>
         <p class="faq-text">Offsale and limited vehicles require <strong>UBVE</strong> (unless specifically exempted). Motorcycles and limousines require <strong>UBVE</strong>, dedicated permissions, or a host-approved slot—and the <strong>Italica IT1</strong> is never allowed.</p>
-      </div>
+      </details>
 
-      <div class="rule-card">
-        <h3>How do I start a priority or join the Criminal / ESS team?</h3>
+      <details class="faq-item">
+        <summary>How do I start a priority or join the Criminal / ESS team?</summary>
         <p class="faq-text">You must hold the required team roles to join <strong>Criminal</strong> or <strong>ESS</strong>, and all priorities (such as pursuits, robberies, or car meets) require explicit <strong>staff approval</strong> before starting.</p>
-      </div>
+      </details>
 
-      <div class="rule-card">
-        <h3>What should I do during a crash or FMPD traffic stop?</h3>
+      <details class="faq-item">
+        <summary>What should I do during a crash or FMPD traffic stop?</summary>
         <p class="faq-text">Pull over safely out of traffic, stay in character, roleplay vehicle damage, and follow all <strong>FMPD</strong> instructions (including showing ID when requested). Never combat log or interrupt other players' scenes.</p>
-      </div>
+      </details>
     </section>
 
     <section id="links" class="tab-content">

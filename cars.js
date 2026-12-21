@@ -269,3 +269,12 @@ window.addEventListener("scroll", () => {
   const topBtn = document.getElementById("topBtn");
   if (topBtn) topBtn.style.display = window.scrollY > 400 ? "block" : "none";
 });
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "/" && document.activeElement !== searchInput) {
+    e.preventDefault();
+    searchInput.focus();
+  } else if (e.key === "Escape") {
+    closeModal();
+  }
+});

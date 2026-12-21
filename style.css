@@ -111,3 +111,19 @@ input:focus { outline: none; border-color: #fafafa; }
 .brand-chip.active { background: #27272a; border-color: #fafafa; color: #ffffff; }
 .top-btn { display: none; position: fixed; bottom: 24px; right: 24px; background: #fafafa; color: #09090b; border: none; padding: 0.65rem 1rem; border-radius: 999px; font-weight: 700; font-size: 0.85rem; cursor: pointer; box-shadow: 0 8px 20px rgba(0,0,0,0.6); z-index: 900; }
 .top-btn:hover { background: #e4e4e7; transform: translateY(-2px); }
+
+/* Pro Showroom Visual Polish */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #09090b; }
+::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #52525b; }
+.banner { box-shadow: 0 20px 50px rgba(0,0,0,0.7); }
+.banner-badge { position: absolute; bottom: 14px; left: 16px; background: rgba(9, 9, 11, 0.78); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.15); padding: 0.45rem 0.85rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; color: #fafafa; letter-spacing: 0.02em; }
+details.faq-item { background: #121215; border: 1px solid #27272a; border-radius: 10px; padding: 1.1rem 1.35rem; margin-bottom: 0.85rem; transition: border-color 0.15s ease; }
+details.faq-item:hover { border-color: #52525b; }
+details.faq-item[open] { border-color: #fafafa; }
+details.faq-item summary { font-weight: 600; font-size: 1rem; color: #fafafa; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+details.faq-item summary::-webkit-details-marker { display: none; }
+details.faq-item summary::after { content: "+"; font-size: 1.25rem; color: #a1a1aa; font-weight: 400; }
+details.faq-item[open] summary::after { content: "−"; color: #fafafa; }
+details.faq-item p { margin-top: 0.85rem; padding-top: 0.85rem; border-top: 1px solid #27272a; }

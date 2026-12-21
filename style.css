@@ -131,3 +131,9 @@ details.faq-item p { margin-top: 0.85rem; padding-top: 0.85rem; border-top: 1px 
 /* Subtle Monochrome Winter Snowfall */
 #snowCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 9999; }
 .banner { border-color: rgba(255, 255, 255, 0.22) !important; box-shadow: 0 0 35px rgba(255, 255, 255, 0.06), 0 20px 50px rgba(0,0,0,0.75) !important; }
+
+/* Clean Brand Bar & Sleek Card Badges */
+.brand-bar { max-height: 92px; overflow-y: auto; padding-bottom: 0.35rem; }
+.badge-row { justify-content: space-between; margin-top: 0.25rem; }
+.ins-label { font-size: 0.75rem; color: #71717a; font-weight: 500; }
+.new-tag { display: inline-block; background: rgba(255,255,255,0.12); color: #ffffff; font-size: 0.68rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 4px; margin-left: 0.4rem; vertical-align: middle; letter-spacing: 0.04em; }

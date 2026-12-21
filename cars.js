@@ -214,7 +214,7 @@ function render() {
     const label = v.status === "UBVE" ? "UBVE" : v.status === "BVE" ? "BVE" : "Unrestricted";
     const card = document.createElement("div");
     card.className = "card";
-    card.innerHTML = `<div class="card-img-wrap" data-page="${v.page}"><canvas></canvas></div><div class="card-body"><div class="car-name">${v.name}</div><div class="badge-row"><span class="badge ${cls}">${label}</span><span class="badge ins">Regular Insurance</span></div></div>`;
+    card.innerHTML = `<div class="card-img-wrap" data-page="${v.page}"><canvas></canvas></div><div class="card-body"><div class="car-name">${v.name}${v.year === 2026 ? '<span class="new-tag">2026</span>' : ''}</div><div class="badge-row"><span class="badge ${cls}">${label}</span><span class="ins-label">Regular Insurance</span></div></div>`;
     card.addEventListener("click", () => openModal(v));
     grid.appendChild(card);
     if (pdfDoc) {
@@ -228,14 +228,65 @@ document.querySelectorAll(".pill").forEach(btn => {
     document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     currentFilter = btn.dataset.filter;
-    render();
+    
+// Auto-populate ALL brands from the 93-car roster
+const brandBar = document.getElementById("brandBar");
+if (brandBar) {
+  const allBrands = [...new Set(vehicles.map(v => v.cleanName.split(" ")[0]))].sort();
+  brandBar.innerHTML = `<button class="brand-chip active" data-brand="all">All Brands (${allBrands.length})</button>` +
+    allBrands.map(b => `<button class="brand-chip" data-brand="${b}">${b}</button>`).join("");
+  brandBar.querySelectorAll(".brand-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      brandBar.querySelectorAll(".brand-chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentBrand = btn.dataset.brand;
+      render();
+    });
+  });
+}
+
+render();
   });
 });
 
 if (sortSelect) {
   sortSelect.addEventListener("change", () => {
     currentSort = sortSelect.value;
-    render();
+    
+// Auto-populate ALL brands from the 93-car roster
+const brandBar = document.getElementById("brandBar");
+if (brandBar) {
+  const allBrands = [...new Set(vehicles.map(v => v.cleanName.split(" ")[0]))].sort();
+  brandBar.innerHTML = `<button class="brand-chip active" data-brand="all">All Brands (${allBrands.length})</button>` +
+    allBrands.map(b => `<button class="brand-chip" data-brand="${b}">${b}</button>`).join("");
+  brandBar.querySelectorAll(".brand-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      brandBar.querySelectorAll(".brand-chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentBrand = btn.dataset.brand;
+      render();
+    });
+  });
+}
+
+render();
+  });
+}
+
+
+// Auto-populate ALL brands from the 93-car roster
+const brandBar = document.getElementById("brandBar");
+if (brandBar) {
+  const allBrands = [...new Set(vehicles.map(v => v.cleanName.split(" ")[0]))].sort();
+  brandBar.innerHTML = `<button class="brand-chip active" data-brand="all">All Brands (${allBrands.length})</button>` +
+    allBrands.map(b => `<button class="brand-chip" data-brand="${b}">${b}</button>`).join("");
+  brandBar.querySelectorAll(".brand-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      brandBar.querySelectorAll(".brand-chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentBrand = btn.dataset.brand;
+      render();
+    });
   });
 }
 
@@ -255,15 +306,6 @@ if (window.pdfjsLib) {
 }
 
 searchInput.addEventListener("input", render);
-
-document.querySelectorAll(".brand-chip").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".brand-chip").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    currentBrand = btn.dataset.brand;
-    render();
-  });
-});
 
 window.addEventListener("scroll", () => {
   const topBtn = document.getElementById("topBtn");

@@ -9,6 +9,7 @@
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
 </head>
 <body>
+  <canvas id="snowCanvas"></canvas>
   <aside class="sidebar">
     <div class="brand">
       <img src="logo.jpg" alt="JSFR Logo" onerror="this.style.display='none'" />
@@ -23,12 +24,14 @@
     <div class="nav-label">Community</div>
     <button class="nav-btn" onclick="switchTab('links', this)">Official Links</button>
     <button class="nav-btn" onclick="switchTab('partnerships', this)">Server Partnerships</button>
+    <div class="nav-label">Theme</div>
+    <button id="snowToggle" class="nav-btn" onclick="toggleSnow()">&#10052; Snowfall: ON</button>
   </aside>
 
   <main class="main">
     <div class="banner">
       <img src="banner.png" alt="JSFR Banner" onerror="this.parentElement.style.display='none'" />
-      <div class="banner-badge">Official Civilian Portal &bull; SWFL Revamp</div>
+      <div class="banner-badge">&#10052; Holiday Update &bull; Official Civilian Portal</div>
     </div>
 
     <section id="vehicles" class="tab-content active">

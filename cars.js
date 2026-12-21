@@ -278,3 +278,49 @@ document.addEventListener("keydown", (e) => {
     closeModal();
   }
 });
+
+// Lightweight Monochrome Snowfall
+let snowEnabled = true;
+const snowCanvas = document.getElementById("snowCanvas");
+const sCtx = snowCanvas ? snowCanvas.getContext("2d") : null;
+let flakes = [];
+
+function initSnow() {
+  if (!snowCanvas) return;
+  snowCanvas.width = window.innerWidth;
+  snowCanvas.height = window.innerHeight;
+  flakes = Array.from({ length: 45 }, () => ({
+    x: Math.random() * snowCanvas.width,
+    y: Math.random() * snowCanvas.height,
+    r: Math.random() * 2.2 + 0.8,
+    d: Math.random() * 0.6 + 0.3
+  }));
+}
+
+function animateSnow() {
+  if (!sCtx) return;
+  sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+  if (snowEnabled) {
+    sCtx.fillStyle = "rgba(255, 255, 255, 0.45)";
+    sCtx.beginPath();
+    flakes.forEach(f => {
+      sCtx.moveTo(f.x, f.y);
+      sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      f.y += f.d;
+      f.x += Math.sin(f.y * 0.01) * 0.3;
+      if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+    });
+    sCtx.fill();
+  }
+  requestAnimationFrame(animateSnow);
+}
+
+function toggleSnow() {
+  snowEnabled = !snowEnabled;
+  const btn = document.getElementById("snowToggle");
+  if (btn) btn.innerHTML = snowEnabled ? "&#10052; Snowfall: ON" : "&#10052; Snowfall: OFF";
+}
+
+window.addEventListener("resize", initSnow);
+initSnow();
+animateSnow();
